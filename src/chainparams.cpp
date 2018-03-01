@@ -20,7 +20,7 @@
 #include "chainparamsseeds.h"
 
 typedef int64_t i64;
-#define GENESIS_GENERATION
+//#define GENESIS_GENERATION
 
 #ifdef GENESIS_GENERATION
 #include <cstdlib>
@@ -331,7 +331,7 @@ public:
         consensus.nMajorityRejectBlockOutdated = 75;
         consensus.nMajorityWindow = 100;
         consensus.BIP34Height = 0;
-        consensus.BIP34Hash = uint256S("00cef5fc5328768c82fd51ed1537c98f84e557df5093929a4bd4a88587552f64");
+        consensus.BIP34Hash = uint256S("001cd3928acb4d9785b7975a0ec948653cc5e4d233cdd5e6eedae11af015a34a");
         consensus.powLimit = uint256S("00ffffffff000000000000000000000000000000000000000000000000000000");
         consensus.nPowAveragingWindow = 17;
         consensus.nPowMaxAdjustDown = 32;                               // 32% adjustment down
@@ -348,8 +348,8 @@ public:
 
         // Deployment of BIP68, BIP112, and BIP113.
         consensus.vDeployments[Consensus::DEPLOYMENT_CSV].bit = 0;
-        consensus.vDeployments[Consensus::DEPLOYMENT_CSV].nStartTime = 1518059142;                      // Thu Feb  8 11:05:42 CST 2018
-        consensus.vDeployments[Consensus::DEPLOYMENT_CSV].nTimeout =   1549595142;                      // Thu Feb  8 11:05:42 CST 2019
+        consensus.vDeployments[Consensus::DEPLOYMENT_CSV].nStartTime = 1519895157;                      // 2018/3/1 17:5:57
+        consensus.vDeployments[Consensus::DEPLOYMENT_CSV].nTimeout =   1551431157;                      // 2019/3/1 17:5:57
 
         pchMessageStart[0] = 0xc2;
         pchMessageStart[1] = 0xe6;
@@ -360,14 +360,14 @@ public:
         nMaxTipAge = 0x7fffffff; 		// allow mining on top of old blocks for testnet
         nPruneAfterHeight = 1000;
 
-        genesis = CreateGenesisBlock(1518059142, uint256S("0"), 0x2000ffff, 1,  1 * COIN);
+        genesis = CreateGenesisBlock(1519895157, uint256S("0000000000000000000000000000000000000000000000000000000000000445"), 0x2000ffff, 1,  1 * COIN);
 #ifdef GENESIS_GENERATION
         arith_uint256 a("00ffffffff000000000000000000000000000000000000000000000000000000");
         std::cout << "pow limit : " << a.GetCompact() << std::endl;
-        findGenesis(&genesis, "testnet");
+//        findGenesis(&genesis, "testnet");
 #endif
         consensus.hashGenesisBlock = genesis.GetHash();
-        assert(consensus.hashGenesisBlock == uint256S("0x00cef5fc5328768c82fd51ed1537c98f84e557df5093929a4bd4a88587552f64"));
+        assert(consensus.hashGenesisBlock == uint256S("0x001cd3928acb4d9785b7975a0ec948653cc5e4d233cdd5e6eedae11af015a34a"));
         assert(genesis.hashMerkleRoot == uint256S("0x2b5ff31e4f2bccf51441d2f78849c2ca393daa187cede58373ccad8f1794b8d9"));
 
         vFixedSeeds.clear();
@@ -401,8 +401,8 @@ public:
 
         checkpointData = (CCheckpointData) {
             boost::assign::map_list_of
-            (0, uint256S("00cef5fc5328768c82fd51ed1537c98f84e557df5093929a4bd4a88587552f64")),
-            1518059142,     // * UNIX timestamp of last checkpoint block
+            (0, uint256S("001cd3928acb4d9785b7975a0ec948653cc5e4d233cdd5e6eedae11af015a34a")),
+            1519895157,     // * UNIX timestamp of last checkpoint block
             0,              // * total number of transactions between genesis and last checkpoint
                             //   (the tx=... number in the SetBestChain debug.log lines)
             0               // * estimated number of transactions per day after checkpoint
@@ -479,12 +479,12 @@ public:
         nDefaultPort = 29888;
         nPruneAfterHeight = 1000;
 
-        genesis = CreateGenesisBlock(1517650354, uint256S("0"), 0x200f0f0f, 1, 1 * COIN);
+        genesis = CreateGenesisBlock(1519895551, uint256S("0000000000000000000000000000000000000000000000000000000000000006"), 0x200f0f0f, 1, 1 * COIN);
 #ifdef GENESIS_GENERATION
         findGenesis(&genesis, "regtest");
 #endif
         consensus.hashGenesisBlock = genesis.GetHash();
-        assert(consensus.hashGenesisBlock == uint256S("0158f211e2881c0e725fcc6ec25db2b72ad4a3f8f7830a516e9d6570e9527fd1"));
+        assert(consensus.hashGenesisBlock == uint256S("052c8236d9cf4d1539f0fac702cf0a60d4cd856446579f01ad36ffc03c1cabda"));
         assert(genesis.hashMerkleRoot == uint256S("2b5ff31e4f2bccf51441d2f78849c2ca393daa187cede58373ccad8f1794b8d9"));
 
         vFixedSeeds.clear();                                             //! Regtest mode doesn't have any fixed seeds.
@@ -500,7 +500,7 @@ public:
 
         checkpointData = (CCheckpointData){
             boost::assign::map_list_of
-            (0, uint256S("0158f211e2881c0e725fcc6ec25db2b72ad4a3f8f7830a516e9d6570e9527fd1")),
+            (0, uint256S("052c8236d9cf4d1539f0fac702cf0a60d4cd856446579f01ad36ffc03c1cabda")),
             0,
             0,
             0
